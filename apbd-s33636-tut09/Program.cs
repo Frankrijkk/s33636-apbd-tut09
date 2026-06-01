@@ -1,4 +1,5 @@
 using apbd_s33636_tut09.Data;
+using apbd_s33636_tut09.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,12 +13,15 @@ builder.Services.AddDbContext<UniversityTasksDbContext>(options =>
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddScoped<ISubmissionService, SubmissionService>();
 
 
 var app = builder.Build();
+app.MapControllers();
 
 if (app.Environment.IsDevelopment())
 {
+    app.UseSwagger();
     app.MapOpenApi();
     app.UseSwaggerUI();
 }
